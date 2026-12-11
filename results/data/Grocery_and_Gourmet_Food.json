@@ -1,0 +1,50 @@
+{
+  "dataset": "Grocery_and_Gourmet_Food",
+  "source": {
+    "rechorus_commit": "c164ec4303cc20ddcfbd1b57de366a481811d1e5"
+  },
+  "train": {
+    "rows": 121892,
+    "users": 14681,
+    "items": 8687,
+    "time_min": 965779200.0,
+    "time_max": 1405987200.0,
+    "sha256": "026610b38a04930b84468cd6a7407ec9de52393d42eff910d9783856f21adaa6"
+  },
+  "dev": {
+    "rows": 14681,
+    "users": 14681,
+    "items": 5443,
+    "time_min": 1149206400.0,
+    "time_max": 1406073600.0,
+    "sha256": "524aeba840c7170281902406f394071bb8d4d8ffc4185d80ed7d1bc3ab03de32",
+    "unseen_users": 0,
+    "unseen_items": 24,
+    "negative_slots": 99,
+    "duplicate_negative_rows": 6336,
+    "known_positive_as_negative_rows": 0,
+    "unseen_positive_rows": 54,
+    "positive_train_freq_median": 16.0,
+    "negative_train_freq_median": 7.0
+  },
+  "test": {
+    "rows": 14681,
+    "users": 14681,
+    "items": 5230,
+    "time_min": 1149206400.0,
+    "time_max": 1406073600.0,
+    "sha256": "9d5591a373a17575f2988f5b5951fa5027fb695c53ce0f857f9497168db51f20",
+    "unseen_users": 0,
+    "unseen_items": 26,
+    "negative_slots": 99,
+    "duplicate_negative_rows": 6363,
+    "known_positive_as_negative_rows": 0,
+    "unseen_positive_rows": 170,
+    "positive_train_freq_median": 13.0,
+    "negative_train_freq_median": 7.0
+  },
+  "users": 14681,
+  "items": 8713,
+  "unique_train_edges": 121892,
+  "train_density": 0.0009529099248783297
+}

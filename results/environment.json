@@ -1,0 +1,90 @@
+{
+  "platform": "Windows-11-10.0.26300-SP0",
+  "python": "3.12.14",
+  "torch": "2.8.0+cu128",
+  "cuda_runtime": "12.8",
+  "driver": "616.56",
+  "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "device_memory_mib": 8187.5,
+  "packages": {
+    "numpy": "2.2.6",
+    "pandas": "2.2.3",
+    "scipy": "1.15.3",
+    "scikit-learn": "1.6.1",
+    "tqdm": "4.67.1",
+    "matplotlib": "3.10.3",
+    "PyYAML": "6.0.2"
+  },
+  "cuda_probe": {
+    "grocery": {
+      "BPRMF": {
+        "batch": 2048,
+        "eval_shape": [
+          256,
+          100
+        ],
+        "median_step_seconds": 0.0021474000095622614,
+        "finite_train_loss": true,
+        "peak_allocated_mib": 35.75244140625,
+        "peak_reserved_mib": 46.0
+      },
+      "LightGCN": {
+        "batch": 2048,
+        "eval_shape": [
+          256,
+          100
+        ],
+        "median_step_seconds": 0.003583700003218837,
+        "finite_train_loss": true,
+        "peak_allocated_mib": 82.1611328125,
+        "peak_reserved_mib": 128.0
+      },
+      "MGDCF": {
+        "batch": 2048,
+        "eval_shape": [
+          256,
+          100
+        ],
+        "median_step_seconds": 0.0031755999953020364,
+        "finite_train_loss": true,
+        "peak_allocated_mib": 77.18017578125,
+        "peak_reserved_mib": 100.0
+      }
+    },
+    "mind": {
+      "BPRMF": {
+        "batch": 32768,
+        "eval_shape": [
+          256,
+          100
+        ],
+        "median_step_seconds": 0.00907109999388922,
+        "finite_train_loss": true,
+        "peak_allocated_mib": 357.6640625,
+        "peak_reserved_mib": 442.0
+      },
+      "LightGCN": {
+        "batch": 32768,
+        "eval_shape": [
+          256,
+          100
+        ],
+        "median_step_seconds": 0.04780349999782629,
+        "finite_train_loss": true,
+        "peak_allocated_mib": 1003.3408203125,
+        "peak_reserved_mib": 1234.0
+      },
+      "MGDCF": {
+        "batch": 32768,
+        "eval_shape": [
+          256,
+          100
+        ],
+        "median_step_seconds": 0.06433979999565054,
+        "finite_train_loss": true,
+        "peak_allocated_mib": 893.83740234375,
+        "peak_reserved_mib": 1300.0
+      }
+    }
+  }
+}

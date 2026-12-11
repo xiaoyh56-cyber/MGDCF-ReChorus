@@ -1,0 +1,70 @@
+{
+  "dataset": "MINDTOPK",
+  "source": {
+    "five_core_positive_rows": 2902664,
+    "five_core_users": 269311,
+    "five_core_items": 9372,
+    "first_day_utc": "2019-11-09",
+    "last_train_day_index": 5,
+    "pre_filter_dev_impressions": 123823,
+    "pre_filter_test_impressions": 123824,
+    "warm_dev_impressions": 112385,
+    "warm_test_impressions": 71104,
+    "dev_test_impression_overlap": 0,
+    "sampling": "all users and all interactions from both labeled archives",
+    "negative_seeds": {
+      "dev": 1,
+      "test": 2
+    },
+    "rechorus_commit": "c164ec4303cc20ddcfbd1b57de366a481811d1e5",
+    "source_url": "https://huggingface.co/datasets/Recommenders/MIND/resolve/2115068f457b577f93a268fffe22373e45727d89",
+    "raw_sha256": {
+      "MINDlarge_train.zip": "7e7da0ecc45db1d8769eebf92301675e7af443b0d5266ac12b6e102bb8399233",
+      "MINDlarge_dev.zip": "67b0437b48b6baee5655b6063a56d29edbcc92308fc0140555b0ae27263cf9e9"
+    }
+  },
+  "train": {
+    "rows": 2480957,
+    "users": 267742,
+    "items": 8572,
+    "time_min": 1573257602.0,
+    "time_max": 1573775999.0,
+    "sha256": "b278c66719c31b5237fe9a9e0c794f55cc7c533939fe04022c137edc1d66686a"
+  },
+  "dev": {
+    "rows": 180801,
+    "users": 84938,
+    "items": 1309,
+    "time_min": 1573776000.0,
+    "time_max": 1573811177.0,
+    "sha256": "76dd530250bea1452da414c9001a2f2983c96c25f98814e4e1a46f88adef7fe2",
+    "unseen_users": 0,
+    "unseen_items": 0,
+    "negative_slots": 99,
+    "duplicate_negative_rows": 0,
+    "known_positive_as_negative_rows": 0,
+    "unseen_positive_rows": 0,
+    "positive_train_freq_median": 124.0,
+    "negative_train_freq_median": 19.0
+  },
+  "test": {
+    "rows": 103761,
+    "users": 57465,
+    "items": 924,
+    "time_min": 1573811177.0,
+    "time_max": 1573862381.0,
+    "sha256": "6698eba17e88d9fdfe48e4a118280072587e29ee682b9964d9a020cd89d3c935",
+    "unseen_users": 0,
+    "unseen_items": 0,
+    "negative_slots": 99,
+    "duplicate_negative_rows": 0,
+    "known_positive_as_negative_rows": 0,
+    "unseen_positive_rows": 0,
+    "positive_train_freq_median": 2.0,
+    "negative_train_freq_median": 19.0
+  },
+  "users": 267742,
+  "items": 8572,
+  "unique_train_edges": 2457441,
+  "train_density": 0.0010707410038176444
+}

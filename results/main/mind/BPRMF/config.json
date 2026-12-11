@@ -1,0 +1,49 @@
+{
+  "dataset": "MINDTOPK",
+  "model": "BPRMF",
+  "split_sha256": {
+    "train": "b278c66719c31b5237fe9a9e0c794f55cc7c533939fe04022c137edc1d66686a",
+    "dev": "76dd530250bea1452da414c9001a2f2983c96c25f98814e4e1a46f88adef7fe2",
+    "test": "6698eba17e88d9fdfe48e4a118280072587e29ee682b9964d9a020cd89d3c935"
+  },
+  "args": {
+    "model_name": "BPRMF",
+    "dataset": "MINDTOPK",
+    "path": "../data",
+    "gpu": "0",
+    "random_seed": "2024",
+    "batch_size": "32768",
+    "eval_batch_size": "256",
+    "emb_size": "64",
+    "epoch": "50",
+    "early_stop": "15",
+    "optimizer": "Adam",
+    "lr": "0.003",
+    "topk": "5,10",
+    "metric": "HR,NDCG",
+    "main_metric": "NDCG@10",
+    "test_epoch": "-1",
+    "save_final_results": "0",
+    "num_workers": "0",
+    "buffer": "0",
+    "test_all": "0",
+    "log_file": "..\\results\\main\\mind\\BPRMF\\train.log",
+    "metrics_file": "..\\results\\main\\mind\\BPRMF\\metrics.json",
+    "model_path": "..\\results\\main\\mind\\BPRMF\\best.pt",
+    "num_neg": "1",
+    "l2": "1e-6"
+  },
+  "flags": [
+    "--skip_initial_test",
+    "--no_corpus_cache",
+    "--vectorized_sampling"
+  ],
+  "project_commit": "d2ef081572ba9e78f4581f0545a7e4053c5558b6",
+  "environment": {
+    "python": "3.12.14",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "torch": "2.8.0+cu128",
+    "torch_cuda": "12.8",
+    "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU"
+  }
+}

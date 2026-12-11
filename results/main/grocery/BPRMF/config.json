@@ -1,0 +1,49 @@
+{
+  "dataset": "Grocery_and_Gourmet_Food",
+  "model": "BPRMF",
+  "split_sha256": {
+    "train": "026610b38a04930b84468cd6a7407ec9de52393d42eff910d9783856f21adaa6",
+    "dev": "524aeba840c7170281902406f394071bb8d4d8ffc4185d80ed7d1bc3ab03de32",
+    "test": "9d5591a373a17575f2988f5b5951fa5027fb695c53ce0f857f9497168db51f20"
+  },
+  "args": {
+    "model_name": "BPRMF",
+    "dataset": "Grocery_and_Gourmet_Food",
+    "path": "../data",
+    "gpu": "0",
+    "random_seed": "2024",
+    "batch_size": "2048",
+    "eval_batch_size": "256",
+    "emb_size": "64",
+    "epoch": "80",
+    "early_stop": "15",
+    "optimizer": "Adam",
+    "lr": "0.003",
+    "topk": "5,10",
+    "metric": "HR,NDCG",
+    "main_metric": "NDCG@10",
+    "test_epoch": "-1",
+    "save_final_results": "0",
+    "num_workers": "0",
+    "buffer": "0",
+    "test_all": "0",
+    "log_file": "..\\results\\main\\grocery\\BPRMF\\train.log",
+    "metrics_file": "..\\results\\main\\grocery\\BPRMF\\metrics.json",
+    "model_path": "..\\results\\main\\grocery\\BPRMF\\best.pt",
+    "num_neg": "1",
+    "l2": "1e-6"
+  },
+  "flags": [
+    "--skip_initial_test",
+    "--no_corpus_cache",
+    "--vectorized_sampling"
+  ],
+  "project_commit": "d2ef081572ba9e78f4581f0545a7e4053c5558b6",
+  "environment": {
+    "python": "3.12.14",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "torch": "2.8.0+cu128",
+    "torch_cuda": "12.8",
+    "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU"
+  }
+}
