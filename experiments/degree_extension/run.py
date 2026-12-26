@@ -1,10 +1,10 @@
-"""Validation-only degree-adaptive Hetero-MGDCF. Original seed/protocol held fixed."""
+"""Paired MGDCF runs. Optionally score the test set after checkpoint selection."""
 import argparse
 import hashlib
 import json
 import logging
 from pathlib import Path
-import subprocess
+import platform
 import sys
 import time
 import numpy as np
@@ -53,13 +53,36 @@ class AdaptiveMGDCF(MGDCF):
             z=self.restart_beta*symmetric_spmm(self.norm_adj,z)+(1-self.restart_beta)*initial
         return z
 
-def source_commit():
-    rev = subprocess.run(["git", "rev-parse", "--show-toplevel", "HEAD"], cwd=ROOT, text=True, capture_output=True)
-    if rev.returncode == 0:
-        folder, commit = rev.stdout.splitlines()
-        if Path(folder).resolve() == ROOT:
-            return commit
-    return (ROOT / ".archive-revision").read_text(encoding="utf-8").strip()
+def source_hash():
+    files = [Path(__file__), *sorted((ROOT / 'src').rglob('*.py'))]
+    checksum = hashlib.sha256()
+    for path in files:
+        checksum.update(path.relative_to(ROOT).as_posix().encode())
+        checksum.update(path.read_bytes().replace(b'\r\n', b'\n'))
+    return checksum.hexdigest()
+
+
+def test_selected(model, corpus, runner, cfg, out, user_deg):
+    import pandas as pd
+    path = ROOT / 'data' / corpus.dataset / 'test.csv'
+    with path.open('rb') as f:
+        if hashlib.file_digest(f, 'sha256').hexdigest() != cfg['split_sha256']['test']:
+            raise ValueError('Test candidates differ from the fixed protocol')
+    frame = pd.read_csv(path, sep=corpus.sep).sort_values(['user_id','time'])
+    corpus.data_df['test'] = utils.eval_list_columns(frame)
+    ds = model.Dataset(model, corpus, 'test')
+    ds.prepare()
+    scores = runner.predict(ds)
+    if not np.isfinite(scores).all() or scores.shape != (len(frame), 100):
+        raise ValueError('Invalid candidate scores')
+    ranks = (scores >= scores[:, :1]).sum(axis=1)
+    ids = frame['user_id'].to_numpy()
+    cutoff = np.quantile(user_deg[1:], 1 / 3)
+    low = user_deg[ids] <= cutoff
+    np.savez_compressed(out / 'test_ranks.npz', rank=ranks, low=low, user=ids)
+    return {name: runner.evaluate_method(scores[mask], [5, 10], ['HR', 'NDCG'])
+            for name, mask in [('all', np.ones_like(low)), ('low', low), ('rest', ~low)]}
+
 
 def main():
     p=argparse.ArgumentParser()
@@ -67,6 +90,7 @@ def main():
     p.add_argument('--seed',type=int,required=True)
     p.add_argument('--amplitude',type=float,choices=[0.,.05],required=True)
     p.add_argument('--device',choices=['cpu','cuda'],default='cuda')
+    p.add_argument('--evaluate-test', action='store_true', help='Score only the selected checkpoint on test')
     args0=p.parse_args()
     cfg_path=ROOT/'results'/'main'/args0.dataset/'MGDCF'/'config.json'
     cfg=json.loads(cfg_path.read_text())
@@ -90,14 +114,14 @@ def main():
     for phase in ('train','dev'):
         with (ROOT/'data'/args.dataset/(phase+'.csv')).open('rb') as f:
             assert hashlib.file_digest(f,'sha256').hexdigest()==cfg['split_sha256'][phase]
-    out=ROOT/'.scratch'/'degree_extension'/args0.dataset/str(args0.seed)/('adaptive' if args.amplitude else 'baseline')
+    out=ROOT/'.scratch'/('heldout' if args0.evaluate_test else 'degree_extension')/args0.dataset/str(args0.seed)/('adaptive' if args.amplitude else 'baseline')
     out.mkdir(parents=True,exist_ok=True)
     if (out/'metrics.json').exists():
         raise FileExistsError(out/'metrics.json')
     args.log_file=str(out/'train.log')
     args.model_path=str(out/'best.pt')
     logging.basicConfig(format='%(message)s',level=logging.INFO,handlers=[logging.FileHandler(args.log_file,encoding='utf-8'),logging.StreamHandler()])
-    (out/'config.json').write_text(json.dumps({'source_commit':source_commit(),'base_config':cfg,'extension_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),'seed':args.random_seed,'amplitude':args.amplitude,'device':str(args.device),'phases':['train','dev']},indent=2),encoding='utf-8')
+    (out/'config.json').write_text(json.dumps({'source_sha256':source_hash(),'base_config':cfg,'runtime':{'torch':torch.__version__,'python':platform.python_version(),'numpy':np.__version__},'extension_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),'seed':args.random_seed,'amplitude':args.amplitude,'device':str(args.device),'phases':['train','dev']+(['test'] if args0.evaluate_test else [])},indent=2),encoding='utf-8')
     start=time.perf_counter()
     utils.init_seed(args.random_seed)
     corpus=ValidationReader(args)
@@ -129,6 +153,8 @@ def main():
             detail[name][group]={'rows':int(mask.sum()),'users':len(set(u[mask])),'HR@10':float((rank[mask]<=10).mean()) if mask.any() else None,'NDCG@10':float(ndcg[mask].mean()) if mask.any() else None}
     np.savez_compressed(out/'dev_ranks.npz',rank=rank,user=u,item=item)
     result={'training':train,'dev':runner.evaluate_method(pred,[5,10],['HR','NDCG']),'degree_strata':detail,'seconds':time.perf_counter()-start}
+    if args0.evaluate_test:
+        result['test'] = test_selected(model, corpus, runner, cfg, out, user_deg)
     (out/'metrics.json').write_text(json.dumps(result,indent=2,allow_nan=False),encoding='utf-8')
     print(json.dumps(result,indent=2))
 if __name__=='__main__':

@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="908" height="210" viewBox="0 0 454 105">
+<rect width="454" height="105" fill="white"/><text x="50" y="12" fill="#17324F" text-anchor="middle" font-size="11" font-weight="700" font-family="Microsoft YaHei" >用户与物品交互图</text>
+<text x="221" y="12" fill="#17324F" text-anchor="middle" font-size="11" font-weight="700" font-family="Microsoft YaHei" >四步马尔可夫图扩散</text>
+<text x="398" y="12" fill="#17324F" text-anchor="middle" font-size="11" font-weight="700" font-family="Microsoft YaHei" >候选物品排序</text>
+<path d="M110 4V41M110 76V102" stroke="#D6E0E8" stroke-width="0.85" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M100 58H115.6" stroke="#435B71" stroke-width="1.55" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path fill="#435B71" d="M120 58l-5.4 -3.6720000000000006v7.344000000000001Z"/>
+<path d="M332 4V41M332 76V102" stroke="#D6E0E8" stroke-width="0.85" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M322 58H337.6" stroke="#435B71" stroke-width="1.55" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path fill="#435B71" d="M342 58l-5.4 -3.6720000000000006v7.344000000000001Z"/>
+<path d="M20 33L80 28" stroke="#88A6C3" stroke-width="1.25" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M20 33L80 46" stroke="#249B99" stroke-width="1.55" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M20 55L80 46" stroke="#249B99" stroke-width="1.55" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M20 55L80 64" stroke="#88A6C3" stroke-width="1.25" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M20 77L80 46" stroke="#249B99" stroke-width="1.55" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M20 77L80 82" stroke="#88A6C3" stroke-width="1.25" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="20" cy="33" r="7.9" fill="#315F96"/>
+<circle cx="20" cy="30.6" r="2.1" fill="white"/>
+<path d="M16 37q0 -4 4 -4t4 4Z" fill="white"/>
+<circle cx="20" cy="55" r="7.9" fill="#315F96"/>
+<circle cx="20" cy="52.6" r="2.1" fill="white"/>
+<path d="M16 59q0 -4 4 -4t4 4Z" fill="white"/>
+<circle cx="20" cy="77" r="7.9" fill="#315F96"/>
+<circle cx="20" cy="74.6" r="2.1" fill="white"/>
+<path d="M16 81q0 -4 4 -4t4 4Z" fill="white"/>
+<rect x="73.5" y="21.5" width="13" height="13" rx="2.6" fill="#007E79"/>
+<path d="M76 26l4 -2 4 2v4l-4 2-4 -2ZM76 26l4 2 4 -2M80 28v4" stroke="white" stroke-width="0.85" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="73.5" y="39.5" width="13" height="13" rx="2.6" fill="#007E79"/>
+<path d="M76 44l4 -2 4 2v4l-4 2-4 -2ZM76 44l4 2 4 -2M80 46v4" stroke="white" stroke-width="0.85" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="73.5" y="57.5" width="13" height="13" rx="2.6" fill="#007E79"/>
+<path d="M76 62l4 -2 4 2v4l-4 2-4 -2ZM76 62l4 2 4 -2M80 64v4" stroke="white" stroke-width="0.85" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="73.5" y="75.5" width="13" height="13" rx="2.6" fill="#007E79"/>
+<path d="M76 80l4 -2 4 2v4l-4 2-4 -2ZM76 80l4 2 4 -2M80 82v4" stroke="white" stroke-width="0.85" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="20" y="101" fill="#315F96" text-anchor="middle" font-size="9.5" font-weight="400" font-family="Microsoft YaHei" >用户</text>
+<text x="80" y="101" fill="#007E79" text-anchor="middle" font-size="9.5" font-weight="400" font-family="Microsoft YaHei" >物品</text>
+<path d="M139 45V36Q139 32 143 32H299Q303 32 303 36V41" stroke="#007E79" stroke-width="1.35" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M180 32V41" stroke="#007E79" stroke-width="1.25" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M180 45l-2.7 -5h5.4Z" fill="#007E79"/>
+<path d="M221 32V41" stroke="#007E79" stroke-width="1.25" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M221 45l-2.7 -5h5.4Z" fill="#007E79"/>
+<path d="M262 32V41" stroke="#007E79" stroke-width="1.25" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M262 45l-2.7 -5h5.4Z" fill="#007E79"/>
+<path d="M303 37V41" stroke="#007E79" stroke-width="1.25" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M303 45l-2.7 -5h5.4Z" fill="#007E79"/>
+<rect x="177" y="19" width="88" height="12" rx="3" fill="white"/>
+<text x="221" y="28" fill="#007E79" text-anchor="middle" font-size="10" font-weight="700" font-family="Microsoft YaHei" >每步回注  α X</text>
+<path d="M151 58H163.3" stroke="#315F96" stroke-width="1.45" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path fill="#315F96" d="M167 58l-4.7 -3.196v6.392Z"/>
+<circle cx="139" cy="58" r="11.5" fill="#007E79"/>
+<text x="139" y="62" fill="white" text-anchor="middle" font-size="12" font-weight="700" font-family="Times New Roman" font-style="italic">X</text>
+<path d="M192 58H204.3" stroke="#315F96" stroke-width="1.45" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path fill="#315F96" d="M208 58l-4.7 -3.196v6.392Z"/>
+<circle cx="180" cy="58" r="11.5" fill="#E4EEF9"/>
+<text x="180" y="62" fill="#17324F" text-anchor="middle" font-size="12" font-weight="700" font-family="Times New Roman" font-style="italic">H¹</text>
+<path d="M233 58H245.3" stroke="#315F96" stroke-width="1.45" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path fill="#315F96" d="M249 58l-4.7 -3.196v6.392Z"/>
+<circle cx="221" cy="58" r="11.5" fill="#E4EEF9"/>
+<text x="221" y="62" fill="#17324F" text-anchor="middle" font-size="12" font-weight="700" font-family="Times New Roman" font-style="italic">H²</text>
+<path d="M274 58H286.3" stroke="#315F96" stroke-width="1.45" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path fill="#315F96" d="M290 58l-4.7 -3.196v6.392Z"/>
+<circle cx="262" cy="58" r="11.5" fill="#E4EEF9"/>
+<text x="262" y="62" fill="#17324F" text-anchor="middle" font-size="12" font-weight="700" font-family="Times New Roman" font-style="italic">H³</text>
+<circle cx="303" cy="58" r="11.5" fill="#315F96"/>
+<text x="303" y="62" fill="white" text-anchor="middle" font-size="12" font-weight="700" font-family="Times New Roman" font-style="italic">H⁴</text>
+<path d="M139 74V76Q139 79 142 79H300Q303 79 303 76V74" stroke="#A0B9D6" stroke-width="0.95" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="221" y="92" fill="#315F96" text-anchor="middle" font-size="10" font-weight="700" font-family="Microsoft YaHei" >邻域聚合  β Â Hᵏ⁻¹</text>
+<text x="361" y="35.5" fill="#007E79" text-anchor="middle" font-size="9.4" font-weight="400" font-family="Microsoft YaHei" >正例</text>
+<rect x="378" y="27.5" width="68" height="9" rx="2" fill="#ECF1F5"/>
+<rect x="378" y="27.5" width="63" height="9" rx="2" fill="#007E79"/>
+<text x="361" y="56.5" fill="#435B71" text-anchor="middle" font-size="9.4" font-weight="400" font-family="Microsoft YaHei" >负例</text>
+<rect x="378" y="48.5" width="68" height="9" rx="2" fill="#ECF1F5"/>
+<rect x="378" y="48.5" width="40" height="9" rx="2" fill="#88A6C3"/>
+<text x="361" y="77.5" fill="#435B71" text-anchor="middle" font-size="9.4" font-weight="400" font-family="Microsoft YaHei" >负例</text>
+<rect x="378" y="69.5" width="68" height="9" rx="2" fill="#ECF1F5"/>
+<rect x="378" y="69.5" width="24" height="9" rx="2" fill="#88A6C3"/>
+<text x="398" y="100" fill="#435B71" text-anchor="middle" font-size="9.5" font-weight="400" font-family="Microsoft YaHei" >内积打分 · InfoBPR</text>
+</svg>

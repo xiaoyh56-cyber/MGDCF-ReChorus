@@ -6,7 +6,6 @@ import json
 import os
 from pathlib import Path
 import platform
-import re
 import subprocess
 import sys
 from datetime import datetime
@@ -42,12 +41,12 @@ def verified_data(directory):
 
 
 def project_revision():
-    exported = ROOT / '.archive-revision'
-    if exported.is_file():
-        revision = exported.read_text(encoding='utf-8').strip()
-        if re.fullmatch(r'[0-9a-f]{40}|[0-9a-f]{64}', revision):
-            return revision
-    return subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip()
+    """Identify the actual training source even in an unversioned ZIP."""
+    digest = hashlib.sha256()
+    for path in [Path(__file__), *sorted((ROOT / 'src').rglob('*.py'))]:
+        digest.update(path.relative_to(ROOT).as_posix().encode())
+        digest.update(path.read_bytes().replace(b'\r\n', b'\n'))
+    return 'sha256:' + digest.hexdigest()
 
 
 def run(dataset, model, gpu, hashes, output, mg_loss):
@@ -121,7 +120,7 @@ def main():
     parser.add_argument('--model', choices=tuple(MODELS) + ('all',), default='all')
     parser.add_argument('--gpu', default='0', help='CUDA index, or cpu for explicit CPU runs')
     parser.add_argument('--mg-loss', choices=('infobpr', 'multibpr'), default='infobpr')
-    parser.add_argument('--output', type=Path, default=ROOT / 'results' / 'main')
+    parser.add_argument('--output', type=Path, default=ROOT / '.scratch' / 'reproduction' / 'runs')
     args = parser.parse_args()
     gpu = '' if args.gpu == 'cpu' else args.gpu
     if gpu and (not gpu.isdecimal() or int(gpu) >= torch.cuda.device_count()):

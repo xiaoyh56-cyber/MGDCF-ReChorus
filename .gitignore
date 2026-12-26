@@ -56,7 +56,7 @@ data/**/*.pkl
 data/**/*.pt
 data/**/*.npy
 data/**/*.npz
-data/**/*.csv  # 如果很大
+data/**/*.csv
 data/**/*.gz
 
 # Logs and models
@@ -64,7 +64,7 @@ log/*
 model/*
 
 # Jupyter Notebook
-*.ipynb  # 如果文件很大，可以考虑不上传
+*.ipynb
 
 # PyTorch checkpoint
 *.pth
@@ -77,3 +77,9 @@ model/*
 
 # Windows
 desktop.ini
+
+# ReChorus local data and training artifacts
+/.scratch/
+/data/
+/.venv-cpu/
+*.partial

@@ -29,9 +29,10 @@ def load_results(runs):
             directory = run_parent / model
             metrics = json.loads((directory / 'metrics.json').read_text(encoding='utf-8'))
             config = json.loads((directory / 'config.json').read_text(encoding='utf-8'))
-            log = (directory / 'train.log').read_text(encoding='utf-8')
+            logfile = directory / 'train.log'
+            log = logfile.read_text(encoding='utf-8') if logfile.exists() else ''
             curve = [(int(epoch), float(value)) for epoch, value in EPOCH.findall(log)]
-            if len(curve) != metrics['epochs'] or any(
+            if (logfile.exists() and len(curve) != metrics['epochs']) or any(
                 not 0 <= metrics[split][key] <= 1 for split in ('dev', 'test') for key in METRICS
             ):
                 raise ValueError(f'Unexpected log or metrics at {directory}')
@@ -82,7 +83,7 @@ def plot_convergence(results, destination):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--runs', type=Path, default=ROOT / 'results' / 'main')
-    parser.add_argument('--output', type=Path, default=ROOT / 'results')
+    parser.add_argument('--output', type=Path, default=ROOT / '.scratch' / 'summary')
     args = parser.parse_args()
     results = load_results(args.runs)
     output = args.output
@@ -109,7 +110,10 @@ def main():
     destination.mkdir(exist_ok=True)
     for metric in ('HR@10', 'NDCG@10'):
         plot_metric(results, metric, destination)
-    plot_convergence(results, destination)
+    if all(curve for _, _, _, _, curve in results):
+        plot_convergence(results, destination)
+    else:
+        print('Summary and bars ready. For convergence curves, use --runs with six fresh train.log files.')
 
 
 if __name__ == '__main__':
